@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>For You, Cute Jeans</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -13,12 +15,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8eaf6, #fce4ec);
+      background: linear-gradient(135deg, #fdf2f8, #fae8ff, #ede9fe, #e0f2fe, #fdf2f8);
       background-size: 400% 400%;
-      animation: gradientShift 8s ease infinite;
-      font-family: 'Georgia', serif;
-      overflow: hidden;
-      padding: 20px;
+      animation: gradientShift 10s ease infinite;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      padding: 40px 20px;
+      color: #6b5b7b;
     }
 
     @keyframes gradientShift {
@@ -35,49 +38,66 @@
     }
 
     .greeting {
-      font-size: 1.2rem;
-      color: #ad1457;
+      font-size: 1.15rem;
+      color: #c4a1d0;
       opacity: 0;
       animation: fadeUp 1s ease forwards;
       animation-delay: 0.5s;
       margin-bottom: 8px;
+      letter-spacing: 1px;
     }
 
     .name {
-      font-size: 2.4rem;
-      color: #880e4f;
+      font-size: 2.6rem;
+      color: #d4a0b9;
       opacity: 0;
       animation: fadeUp 1s ease forwards;
       animation-delay: 1s;
       margin-bottom: 6px;
+      font-family: 'Playfair Display', serif;
       font-style: italic;
+      font-weight: 600;
     }
 
     .nickname {
-      font-size: 1.1rem;
-      color: #c2185b;
+      font-size: 1rem;
+      color: #b8a9c9;
       opacity: 0;
       animation: fadeUp 1s ease forwards;
       animation-delay: 1.5s;
       margin-bottom: 30px;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
     }
 
     .divider {
-      width: 60px;
-      height: 3px;
-      background: #e91e63;
-      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
       margin: 0 auto 30px;
       opacity: 0;
       animation: fadeUp 1s ease forwards;
       animation-delay: 2s;
     }
 
+    .divider-line {
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e8b4c8, transparent);
+      border-radius: 2px;
+    }
+
+    .divider i {
+      color: #f4b8cc;
+      font-size: 0.7rem;
+    }
+
     .message {
-      font-size: 1.15rem;
-      line-height: 1.8;
-      color: #4a148c;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #7b6b8a;
       opacity: 0;
       animation: fadeUp 1.2s ease forwards;
       animation-delay: 2.5s;
@@ -85,43 +105,82 @@
     }
 
     .message em {
-      color: #ad1457;
+      color: #d4a0b9;
       font-style: normal;
-      font-weight: bold;
+      font-weight: 600;
     }
 
-    .jean-emoji {
-      font-size: 2.5rem;
+    .icons-row {
       opacity: 0;
-      animation: fadeUp 0.8s ease forwards, bounce 2s ease infinite;
-      animation-delay: 3.5s, 4.3s;
-      display: inline-block;
-      margin: 0 4px;
+      animation: fadeUp 0.8s ease forwards;
+      animation-delay: 3.5s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
     }
+
+    .icon-float {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(212, 160, 185, 0.2);
+      animation: bounce 2.5s ease infinite;
+      animation-delay: 4.3s;
+    }
+
+    .icon-float:nth-child(2) { animation-delay: 4.5s; }
+    .icon-float:nth-child(3) { animation-delay: 4.7s; }
+
+    .icon-float i {
+      font-size: 1.2rem;
+      color: #d4a0b9;
+    }
+
+    .icon-float .fa-heart { color: #f4b8cc; }
+    .icon-float .fa-star { color: #c9b8db; }
 
     .heart-btn {
-      margin-top: 30px;
+      margin-top: 35px;
       opacity: 0;
       animation: fadeUp 1s ease forwards;
       animation-delay: 4s;
     }
 
     .heart-btn button {
-      background: linear-gradient(135deg, #e91e63, #ad1457);
+      background: linear-gradient(135deg, #f4b8cc, #c9b8db);
       color: white;
       border: none;
-      padding: 14px 32px;
+      padding: 14px 34px;
       border-radius: 50px;
-      font-size: 1.1rem;
-      font-family: 'Georgia', serif;
+      font-size: 1.05rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+      box-shadow: 0 4px 20px rgba(244, 184, 204, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .heart-btn button i {
+      font-size: 0.9rem;
+      transition: transform 0.3s;
     }
 
     .heart-btn button:hover {
       transform: scale(1.05);
-      box-shadow: 0 6px 25px rgba(233, 30, 99, 0.5);
+      box-shadow: 0 6px 28px rgba(244, 184, 204, 0.5);
+    }
+
+    .heart-btn button:hover i {
+      transform: scale(1.2);
     }
 
     .heart-btn button:active {
@@ -130,11 +189,23 @@
 
     .surprise {
       display: none;
-      margin-top: 25px;
-      font-size: 1.1rem;
-      color: #880e4f;
+      margin-top: 28px;
+      font-size: 1.05rem;
+      color: #8b7b9b;
       line-height: 1.7;
       animation: fadeUp 0.8s ease forwards;
+    }
+
+    .surprise .sub {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #a898b8;
+    }
+
+    .surprise em {
+      color: #d4a0b9;
+      font-style: normal;
+      font-weight: 600;
     }
 
     @keyframes fadeUp {
@@ -144,10 +215,10 @@
 
     @keyframes bounce {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+      50% { transform: translateY(-8px); }
     }
 
-    /* Floating hearts background */
+    /* Floating icons background */
     .floating-hearts {
       position: fixed;
       top: 0; left: 0;
@@ -160,13 +231,13 @@
     .float-heart {
       position: absolute;
       bottom: -40px;
-      font-size: 1.5rem;
-      opacity: 0.4;
+      opacity: 0.18;
+      color: #d4a0b9;
       animation: floatUp linear infinite;
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.18; }
       100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
     }
 
@@ -174,13 +245,13 @@
       position: fixed;
       pointer-events: none;
       z-index: 10;
-      font-size: 1.5rem;
-      animation: sparkle 0.8s ease forwards;
+      color: #d4a0b9;
+      animation: sparkle 0.9s ease forwards;
     }
 
     @keyframes sparkle {
-      0% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(2) translateY(-30px); }
+      0% { opacity: 0.8; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2.2) translateY(-30px); }
     }
   </style>
 </head>
@@ -192,67 +263,93 @@
     <p class="greeting">hey you...</p>
     <h1 class="name">Luziana</h1>
     <p class="nickname">a.k.a. Cute Jeans</p>
-    <div class="divider"></div>
+
+    <div class="divider">
+      <span class="divider-line"></span>
+      <i class="fa-solid fa-heart"></i>
+      <span class="divider-line"></span>
+    </div>
 
     <p class="message">
-      Just wanted to make sure you know:<br>
-      you make <em>everything</em> better.<br><br>
-      Your smile? <em>Undefeated.</em><br>
-      Your laugh? <em>My favorite sound.</em><br>
-      Your jeans game? <em>Obviously elite.</em>
+      Solo quería decirte:<br>
+      que tú haces <em>todo</em> mejor.<br><br>
+      Amo ver tu <em>sonrisa.</em><br>
+      Amo escuchar tu <em>risa.</em><br>
+      Amo dormir contigo <br>
+        y despertar contigo.<br><br>
+      Gracias por ser tan <em>increíble.</em><br>
+      y por aparecer en mi vida.<br><br>
+      Me siento afortunado de tenerte.<br>
+      Y tus jeans son <em>cute.</em>
     </p>
 
-    <div>
-      <span class="jean-emoji">👖</span>
-      <span class="jean-emoji" style="animation-delay: 3.7s, 4.5s;">💕</span>
-      <span class="jean-emoji" style="animation-delay: 3.9s, 4.7s;">👖</span>
+    <div class="icons-row">
+      <span class="icon-float"><i class="fa-solid fa-star"></i></span>
+      <span class="icon-float"><i class="fa-solid fa-heart"></i></span>
+      <span class="icon-float"><i class="fa-solid fa-star"></i></span>
     </div>
 
     <div class="heart-btn">
-      <button onclick="showSurprise(this)">Tap if you love me back</button>
+      <button onclick="showSurprise(this)">
+        <i class="fa-solid fa-heart"></i>
+        Tap if you love me back
+        <i class="fa-solid fa-heart"></i>
+      </button>
     </div>
 
     <div class="surprise" id="surprise">
-      <p>I already knew you would. 😏💕</p>
-      <p style="margin-top: 12px; font-size: 0.95rem;">
-        Now go look in the mirror and tell the <em>cutest girl ever</em> I said hi.
+      <p><i class="fa-solid fa-face-smile-wink" style="color: #c9b8db;"></i> I already knew you would.</p>
+      <p class="sub">
+        Now go look in the mirror and tell the <em>baddest sleepiest girl ever</em> I said hi.
       </p>
     </div>
   </div>
 
   <script>
-    // Floating hearts background
+    // Floating icons background
     const heartsBg = document.getElementById('hearts-bg');
-    const symbols = ['💗', '💕', '✨', '💖', '🩷', '👖'];
-    for (let i = 0; i < 15; i++) {
-      const heart = document.createElement('span');
-      heart.className = 'float-heart';
-      heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      heart.style.left = Math.random() * 100 + '%';
-      heart.style.animationDuration = (6 + Math.random() * 8) + 's';
-      heart.style.animationDelay = (Math.random() * 10) + 's';
-      heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
-      heartsBg.appendChild(heart);
+    const iconClasses = [
+      'fa-solid fa-heart',
+      'fa-solid fa-star',
+      'fa-regular fa-heart',
+      'fa-solid fa-sparkles',
+      'fa-solid fa-cloud',
+      'fa-regular fa-star'
+    ];
+    const colors = ['#f4b8cc', '#c9b8db', '#b8d4e3', '#e8b4c8', '#d4c5e2'];
+
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('i');
+      el.className = 'float-heart ' + iconClasses[Math.floor(Math.random() * iconClasses.length)];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.animationDuration = (7 + Math.random() * 9) + 's';
+      el.style.animationDelay = (Math.random() * 12) + 's';
+      el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      heartsBg.appendChild(el);
     }
 
     // Surprise button
     function showSurprise(btn) {
-      btn.textContent = '💕 You just made my day 💕';
-      btn.style.background = 'linear-gradient(135deg, #f48fb1, #ce93d8)';
+      btn.innerHTML = '<i class="fa-solid fa-heart"></i> You just made my day <i class="fa-solid fa-heart"></i>';
+      btn.style.background = 'linear-gradient(135deg, #e8b4c8, #b8c4e8)';
       const surprise = document.getElementById('surprise');
       surprise.style.display = 'block';
 
-      // Burst of hearts
-      for (let i = 0; i < 12; i++) {
+      // Burst of icons
+      const burstIcons = ['fa-solid fa-heart', 'fa-regular fa-star', 'fa-solid fa-star', 'fa-regular fa-heart'];
+      const burstColors = ['#f4b8cc', '#c9b8db', '#b8d4e3', '#e8b4c8'];
+      for (let i = 0; i < 14; i++) {
         setTimeout(() => {
-          const sparkle = document.createElement('span');
-          sparkle.className = 'sparkle-burst';
-          sparkle.textContent = ['💕', '✨', '💖', '🩷', '👖'][Math.floor(Math.random() * 5)];
-          sparkle.style.left = (20 + Math.random() * 60) + '%';
-          sparkle.style.top = (20 + Math.random() * 60) + '%';
+          const sparkle = document.createElement('i');
+          sparkle.className = 'sparkle-burst ' + burstIcons[Math.floor(Math.random() * burstIcons.length)];
+          sparkle.style.color = burstColors[Math.floor(Math.random() * burstColors.length)];
+          sparkle.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+          sparkle.style.left = (15 + Math.random() * 70) + '%';
+          sparkle.style.top = (15 + Math.random() * 70) + '%';
           document.body.appendChild(sparkle);
-          setTimeout(() => sparkle.remove(), 800);
-        }, i * 100);
+          setTimeout(() => sparkle.remove(), 900);
+        }, i * 90);
       }
     }
   </script>
